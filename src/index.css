@@ -1,0 +1,258 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #e4ded5;
+  --color-text: #1a1a1a;
+  --color-muted: #757575;
+  --color-accent: #3a5c3a;
+  --color-border: #ddd;
+  --color-white: #fff;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  width: 100%;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar__brand {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #000;
+  text-decoration: underline;
+}
+
+.hero {
+  text-align: left;
+  padding: 5rem 0;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+
+.hero__subtitle {
+  color: var(--color-muted);
+  max-width: 560px;
+  margin: 0 0 2.5rem 0;
+}
+
+.hero__cta {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background-color: #000;
+  color: var(--color-white);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #000;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hero__cta:hover {
+  background-color: transparent;
+  color: #000;
+}
+
+.page-section {
+  padding: 3rem 0;
+}
+
+.page-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.page-section__intro {
+  color: var(--color-muted);
+  margin-bottom: 3rem;
+  max-width: 620px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-section__body p {
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+  max-width: 680px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.gallery-grid-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.gallery-grid-bottom .gallery-card {
+  width: calc(25% - 0.75rem);
+}
+
+.gallery-card {
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: transform 0.2s;
+  height: 220px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+.gallery-card__name {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.booking-form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid var(--color-border);
+  padding: 2.5rem;
+  background-color: var(--color-white);
+}
+
+.booking-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.booking-form__field label {
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.booking-form__field input,
+.booking-form__field select,
+.booking-form__field textarea {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.booking-form__field input:focus,
+.booking-form__field select:focus,
+.booking-form__field textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.booking-form__success {
+  max-width: 540px;
+  padding: 3rem;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.booking-form__success p {
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+}
+
+.btn {
+  padding: 0.8rem 2rem;
+  background-color: #000;
+  color: var(--color-white);
+  border: 1px solid #000;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: #000;
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.2rem 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
